@@ -1,0 +1,29 @@
+import { UserDto, CreateUserRequest, Role } from '@modular/contracts';
+import { PrismaUserRepository } from './prismaUserRepository';
+
+export interface IUserRepository {
+    create(data: CreateUserRequest): Promise<UserDto>;
+    findByEmail(email: string): Promise<UserDto | null>;
+    findById(id: string): Promise<UserDto | null>;
+    findAll(): Promise<UserDto[]>;
+}
+
+export class InMemoryUserRepository implements IUserRepository {
+    private users: UserDto[] = [];
+    async create(data: CreateUserRequest): Promise<UserDto> {
+        // ... Mock impl ...
+        return {} as UserDto; // Simplified for now since we are switching to Prisma
+    }
+    async findByEmail(email: string): Promise<UserDto | null> { return null; }
+    async findById(id: string): Promise<UserDto | null> { return null; }
+    async findAll(): Promise<UserDto[]> { return []; }
+}
+
+let userRepositoryInstance: IUserRepository;
+
+export const getUserRepository = (): IUserRepository => {
+    if (!userRepositoryInstance) {
+        userRepositoryInstance = new PrismaUserRepository();
+    }
+    return userRepositoryInstance;
+};
